@@ -1,8 +1,5 @@
 # Only run commitizen if:
 # [ -t 0 ] - stdin is a terminal (TTY available)
 # [ -z "$CI" ] - NOT in CI environment
-# This prevents errors in GitHub Actions and other CI systems
-echo "PWD: $(pwd)"
-echo "NODE_MODULES/.BIN/CZ EXISTS? $(test -f node_modules/.bin/cz && echo yes || echo no)"
-echo "prepare-commit-msg hook triggered"
+# This prevents errors in GitHub Actions and other CI systems:
 [ -z "$CI" ] && exec < /dev/tty && node_modules/.bin/cz --hook || true

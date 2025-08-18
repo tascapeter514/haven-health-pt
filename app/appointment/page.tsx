@@ -7,7 +7,6 @@ import { getProvider } from '@/server/provider/queries'
 
 export default async function AppointmentsPage() {
   const user = await getCurrentUser()
-  console.log(user)
 
   if (!user.data) {
     redirect('/login')
