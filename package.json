@@ -14,8 +14,7 @@
     "sb:typegen:local": "npx supabase gen types typescript --schema public > lib/supabase/types.ts",
     "sb:typegen:remote": "npx supabase gen types typescript --linked --schema public > lib/supabase/types.ts",
     "prepare": "husky",
-    "tsc": "tsc --noEmit",
-    "commit": "node_modules/.bin/cz"
+    "tsc": "tsc --noEmit"
   },
   "dependencies": {
     "@commitlint/config-conventional": "^19.8.1",
@@ -64,6 +63,7 @@
     "@types/react": "19.1.8",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^4.6.0",
+    "commitizen": "^4.3.1",
     "conventional-changelog-conventionalcommits": "^9.0.0",
     "cz-conventional-changelog": "^3.3.0",
     "eslint": "^9",
