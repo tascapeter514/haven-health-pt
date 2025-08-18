@@ -35,7 +35,6 @@ export async function updatePatientProfile(
       return await updateAddress(patientId, updatedValue)
     }
     case 'emergencyContact': {
-      console.log(updatedValue)
       return await updateEmergencyContact(patientId, updatedValue)
     }
     case 'insuranceFlag': {
