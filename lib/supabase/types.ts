@@ -7,328 +7,505 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "12.2.3 (519615d)"
+    PostgrestVersion: "13.0.4"
   }
   public: {
     Tables: {
-      address: {
+      appointments: {
         Row: {
-          address_state: string | null
-          city: string | null
+          appointment_date: string
+          appointment_status: Database["public"]["Enums"]["appointment_status_type"]
           created_at: string | null
-          id: number
-          person_id: number | null
-          streeta: string | null
-          streetb: string | null
-          updated_at: string | null
-          zip_code: string | null
-        }
-        Insert: {
-          address_state?: string | null
-          city?: string | null
-          created_at?: string | null
-          id?: number
-          person_id?: number | null
-          streeta?: string | null
-          streetb?: string | null
-          updated_at?: string | null
-          zip_code?: string | null
-        }
-        Update: {
-          address_state?: string | null
-          city?: string | null
-          created_at?: string | null
-          id?: number
-          person_id?: number | null
-          streeta?: string | null
-          streetb?: string | null
-          updated_at?: string | null
-          zip_code?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fk_address_person"
-            columns: ["person_id"]
-            isOneToOne: false
-            referencedRelation: "person"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      appointment_booking: {
-        Row: {
-          appointment_time: string | null
-          appointment_type:
-            | Database["public"]["Enums"]["appointment_type_enums"]
-            | null
-          created_at: string | null
-          date_paid: string | null
+          end_time: string | null
           id: number
           patient_id: number
           provider_id: number
-          status: Database["public"]["Enums"]["appointment_status_enum"] | null
+          reason_for_visit: string
+          start_time: string | null
           updated_at: string | null
         }
         Insert: {
-          appointment_time?: string | null
-          appointment_type?:
-            | Database["public"]["Enums"]["appointment_type_enums"]
-            | null
+          appointment_date: string
+          appointment_status: Database["public"]["Enums"]["appointment_status_type"]
           created_at?: string | null
-          date_paid?: string | null
-          id?: number
+          end_time?: string | null
+          id?: never
           patient_id: number
           provider_id: number
-          status?: Database["public"]["Enums"]["appointment_status_enum"] | null
+          reason_for_visit: string
+          start_time?: string | null
           updated_at?: string | null
         }
         Update: {
-          appointment_time?: string | null
-          appointment_type?:
-            | Database["public"]["Enums"]["appointment_type_enums"]
-            | null
+          appointment_date?: string
+          appointment_status?: Database["public"]["Enums"]["appointment_status_type"]
           created_at?: string | null
-          date_paid?: string | null
-          id?: number
+          end_time?: string | null
+          id?: never
           patient_id?: number
           provider_id?: number
-          status?: Database["public"]["Enums"]["appointment_status_enum"] | null
+          reason_for_visit?: string
+          start_time?: string | null
           updated_at?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: "appointment_booking_provider_id_fkey"
+            foreignKeyName: "appointments_patient_key"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "appointments_provider_key"
             columns: ["provider_id"]
             isOneToOne: false
-            referencedRelation: "person"
+            referencedRelation: "providers"
             referencedColumns: ["id"]
           },
+        ]
+      }
+      consultations: {
+        Row: {
+          date_of_consultation: string
+          id: number
+          patient_id: number
+          provider_id: number
+          reason: string
+        }
+        Insert: {
+          date_of_consultation: string
+          id?: never
+          patient_id: number
+          provider_id: number
+          reason: string
+        }
+        Update: {
+          date_of_consultation?: string
+          id?: never
+          patient_id?: number
+          provider_id?: number
+          reason?: string
+        }
+        Relationships: [
           {
-            foreignKeyName: "fk_appointment_patient"
+            foreignKeyName: "consultations_patient_key"
             columns: ["patient_id"]
             isOneToOne: false
-            referencedRelation: "patient"
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "consultations_provider_key"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
             referencedColumns: ["id"]
           },
         ]
       }
-      contact: {
+      insurance_providers: {
         Row: {
-          contact_type: Database["public"]["Enums"]["contact_type"] | null
-          contact_value: string | null
-          created_at: string | null
+          address: Database["public"]["CompositeTypes"]["address_type"]
           id: number
-          person_id: number | null
-          updated_at: string | null
+          phone_number: string
+          provider_name: string
         }
         Insert: {
-          contact_type?: Database["public"]["Enums"]["contact_type"] | null
-          contact_value?: string | null
-          created_at?: string | null
-          id?: number
-          person_id?: number | null
-          updated_at?: string | null
+          address: Database["public"]["CompositeTypes"]["address_type"]
+          id?: never
+          phone_number: string
+          provider_name: string
         }
         Update: {
-          contact_type?: Database["public"]["Enums"]["contact_type"] | null
-          contact_value?: string | null
-          created_at?: string | null
-          id?: number
-          person_id?: number | null
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fk_contact_person"
-            columns: ["person_id"]
-            isOneToOne: false
-            referencedRelation: "person"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      medical_visit: {
-        Row: {
-          allergies: string[] | null
-          created_at: string | null
-          doctor_id: number | null
-          followup_needed: string | null
-          id: number
-          patient_id: number | null
-          prescriptions: string[] | null
-          summary_notes: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          allergies?: string[] | null
-          created_at?: string | null
-          doctor_id?: number | null
-          followup_needed?: string | null
-          id?: number
-          patient_id?: number | null
-          prescriptions?: string[] | null
-          summary_notes?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          allergies?: string[] | null
-          created_at?: string | null
-          doctor_id?: number | null
-          followup_needed?: string | null
-          id?: number
-          patient_id?: number | null
-          prescriptions?: string[] | null
-          summary_notes?: string | null
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fk_visit_doctor"
-            columns: ["doctor_id"]
-            isOneToOne: false
-            referencedRelation: "person"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "fk_visit_patient"
-            columns: ["patient_id"]
-            isOneToOne: false
-            referencedRelation: "patient"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      messages: {
-        Row: {
-          appointment_id: number | null
-          content: string
-          context: Database["public"]["Enums"]["message_context"]
-          created_at: string | null
-          id: number
-          message_type: Database["public"]["Enums"]["message_type"] | null
-          recipient_id: number
-          sender_id: number
-          updated_at: string | null
-        }
-        Insert: {
-          appointment_id?: number | null
-          content: string
-          context?: Database["public"]["Enums"]["message_context"]
-          created_at?: string | null
-          id?: number
-          message_type?: Database["public"]["Enums"]["message_type"] | null
-          recipient_id: number
-          sender_id: number
-          updated_at?: string | null
-        }
-        Update: {
-          appointment_id?: number | null
-          content?: string
-          context?: Database["public"]["Enums"]["message_context"]
-          created_at?: string | null
-          id?: number
-          message_type?: Database["public"]["Enums"]["message_type"] | null
-          recipient_id?: number
-          sender_id?: number
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "messages_appointment_id_fkey"
-            columns: ["appointment_id"]
-            isOneToOne: false
-            referencedRelation: "appointment_booking"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "messages_recipient_id_fkey"
-            columns: ["recipient_id"]
-            isOneToOne: false
-            referencedRelation: "person"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "messages_sender_id_fkey"
-            columns: ["sender_id"]
-            isOneToOne: false
-            referencedRelation: "person"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      patient: {
-        Row: {
-          created_at: string | null
-          date_of_birth: string | null
-          emergency_contact: Json | null
-          id: number
-          insurance_flag: boolean | null
-          person_id: number | null
-          sex: string | null
-          updated_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          date_of_birth?: string | null
-          emergency_contact?: Json | null
-          id?: number
-          insurance_flag?: boolean | null
-          person_id?: number | null
-          sex?: string | null
-          updated_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          date_of_birth?: string | null
-          emergency_contact?: Json | null
-          id?: number
-          insurance_flag?: boolean | null
-          person_id?: number | null
-          sex?: string | null
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "fk_patient_person"
-            columns: ["person_id"]
-            isOneToOne: false
-            referencedRelation: "person"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      person: {
-        Row: {
-          created_at: string | null
-          first_name: string | null
-          id: number
-          last_name: string | null
-          person_uuid: string | null
-          role: Database["public"]["Enums"]["user_role"] | null
-          updated_at: string | null
-        }
-        Insert: {
-          created_at?: string | null
-          first_name?: string | null
-          id?: number
-          last_name?: string | null
-          person_uuid?: string | null
-          role?: Database["public"]["Enums"]["user_role"] | null
-          updated_at?: string | null
-        }
-        Update: {
-          created_at?: string | null
-          first_name?: string | null
-          id?: number
-          last_name?: string | null
-          person_uuid?: string | null
-          role?: Database["public"]["Enums"]["user_role"] | null
-          updated_at?: string | null
+          address?: Database["public"]["CompositeTypes"]["address_type"]
+          id?: never
+          phone_number?: string
+          provider_name?: string
         }
         Relationships: []
+      }
+      medical_procedures: {
+        Row: {
+          id: number
+          procedure_date: string
+          procedure_name: string
+          record_id: number
+        }
+        Insert: {
+          id?: never
+          procedure_date: string
+          procedure_name: string
+          record_id: number
+        }
+        Update: {
+          id?: never
+          procedure_date?: string
+          procedure_name?: string
+          record_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "procedure_record_key"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "medical_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medical_records: {
+        Row: {
+          appointment_id: number
+          diagnosis: string
+          id: number
+          notes: string
+          patient_id: number
+          treatment: string
+        }
+        Insert: {
+          appointment_id: number
+          diagnosis: string
+          id?: never
+          notes: string
+          patient_id: number
+          treatment: string
+        }
+        Update: {
+          appointment_id?: number
+          diagnosis?: string
+          id?: never
+          notes?: string
+          patient_id?: number
+          treatment?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "records_appointment_key"
+            columns: ["appointment_id"]
+            isOneToOne: false
+            referencedRelation: "appointments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "records_patient_key"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      medications: {
+        Row: {
+          id: number
+          medication_name: string
+          medication_type: string
+        }
+        Insert: {
+          id?: never
+          medication_name: string
+          medication_type: string
+        }
+        Update: {
+          id?: never
+          medication_name?: string
+          medication_type?: string
+        }
+        Relationships: []
+      }
+      patient_insurance: {
+        Row: {
+          effective_date: string
+          expiration_date: string
+          id: number
+          patient_id: number
+          policy_number: string | null
+          provider_id: number
+        }
+        Insert: {
+          effective_date: string
+          expiration_date: string
+          id?: never
+          patient_id: number
+          policy_number?: string | null
+          provider_id: number
+        }
+        Update: {
+          effective_date?: string
+          expiration_date?: string
+          id?: never
+          patient_id?: number
+          policy_number?: string | null
+          provider_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "patient_insurance_patient_key"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "patient_insurance_provider_key"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "insurance_providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patients: {
+        Row: {
+          address: Database["public"]["CompositeTypes"]["address_type"]
+          age: number | null
+          created_at: string | null
+          date_of_birth: string
+          emergency_contact: Database["public"]["CompositeTypes"]["emergency_contact_type"]
+          full_name: Database["public"]["CompositeTypes"]["full_name_type"]
+          gender: Database["public"]["Enums"]["gender_type"]
+          id: number
+          insurance_info: string | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          address: Database["public"]["CompositeTypes"]["address_type"]
+          age?: number | null
+          created_at?: string | null
+          date_of_birth: string
+          emergency_contact: Database["public"]["CompositeTypes"]["emergency_contact_type"]
+          full_name: Database["public"]["CompositeTypes"]["full_name_type"]
+          gender: Database["public"]["Enums"]["gender_type"]
+          id?: never
+          insurance_info?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          address?: Database["public"]["CompositeTypes"]["address_type"]
+          age?: number | null
+          created_at?: string | null
+          date_of_birth?: string
+          emergency_contact?: Database["public"]["CompositeTypes"]["emergency_contact_type"]
+          full_name?: Database["public"]["CompositeTypes"]["full_name_type"]
+          gender?: Database["public"]["Enums"]["gender_type"]
+          id?: never
+          insurance_info?: string | null
+          updated_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      prescriptions: {
+        Row: {
+          dosage: string
+          duration: unknown
+          id: number
+          medication_id: number
+          patient_id: number
+          record_id: number
+        }
+        Insert: {
+          dosage: string
+          duration: unknown
+          id?: never
+          medication_id: number
+          patient_id: number
+          record_id: number
+        }
+        Update: {
+          dosage?: string
+          duration?: unknown
+          id?: never
+          medication_id?: number
+          patient_id?: number
+          record_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prescriptions_medication_key"
+            columns: ["medication_id"]
+            isOneToOne: false
+            referencedRelation: "medications"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prescriptions_patient_key"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "prescriptions_record_key"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "medical_records"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      provider_schedules: {
+        Row: {
+          day_of_week: string
+          end_time: string
+          id: number
+          provider_id: number
+          start_time: string
+        }
+        Insert: {
+          day_of_week: string
+          end_time: string
+          id?: never
+          provider_id: number
+          start_time: string
+        }
+        Update: {
+          day_of_week?: string
+          end_time?: string
+          id?: never
+          provider_id?: number
+          start_time?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "schedules_provider_key"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      providers: {
+        Row: {
+          full_name: Database["public"]["CompositeTypes"]["full_name_type"]
+          id: number
+          schedule: string | null
+          specialization: string
+          user_id: string | null
+        }
+        Insert: {
+          full_name: Database["public"]["CompositeTypes"]["full_name_type"]
+          id?: never
+          schedule?: string | null
+          specialization: string
+          user_id?: string | null
+        }
+        Update: {
+          full_name?: Database["public"]["CompositeTypes"]["full_name_type"]
+          id?: never
+          schedule?: string | null
+          specialization?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          id: number
+          patient_id: number
+          reason: string
+          referral_date: string
+          referred_provider_id: number
+          referring_provider_id: number
+        }
+        Insert: {
+          id?: never
+          patient_id: number
+          reason: string
+          referral_date: string
+          referred_provider_id: number
+          referring_provider_id: number
+        }
+        Update: {
+          id?: never
+          patient_id?: number
+          reason?: string
+          referral_date?: string
+          referred_provider_id?: number
+          referring_provider_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_patient_key"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referrals_referred_provider_key"
+            columns: ["referred_provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referrals_referring_provider_key"
+            columns: ["referring_provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      surgeries: {
+        Row: {
+          id: number
+          notes: string
+          patient_id: number
+          provider_id: number
+          record_id: number
+          surgery_date: string
+          surgery_type: string
+        }
+        Insert: {
+          id?: never
+          notes: string
+          patient_id: number
+          provider_id: number
+          record_id: number
+          surgery_date: string
+          surgery_type: string
+        }
+        Update: {
+          id?: never
+          notes?: string
+          patient_id?: number
+          provider_id?: number
+          record_id?: number
+          surgery_date?: string
+          surgery_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "surgeries_patient_key"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "surgeries_provider_key"
+            columns: ["provider_id"]
+            isOneToOne: false
+            referencedRelation: "providers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "surgeries_record_key"
+            columns: ["record_id"]
+            isOneToOne: false
+            referencedRelation: "medical_records"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -338,23 +515,32 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      appointment_status_enum:
-        | "scheduled"
+      appointment_status_type:
+        | "active"
+        | "cancelled"
+        | "rescheduled"
         | "completed"
-        | "canceled"
-        | "no-show"
-      appointment_type_enums:
-        | "General Checkup"
-        | "Chronic Condition Follow-Up"
-        | "Vaccination & Immunization"
-        | "Mental Health Consultation"
-      contact_type: "phone" | "email"
-      message_context: "general" | "support" | "appointment"
-      message_type: "general" | "billing"
-      user_role: "patient" | "admin" | "provider"
+      gender_type: "Male" | "Female" | "Other"
+      payment_status_type: "pending" | "fulfilled" | "unfulfilled"
     }
     CompositeTypes: {
-      [_ in never]: never
+      address_type: {
+        streeta: string | null
+        streetb: string | null
+        city: string | null
+        state_abbreviation: string | null
+        zip_code: string | null
+      }
+      emergency_contact_type: {
+        first_name: string | null
+        last_name: string | null
+        phone: string | null
+      }
+      full_name_type: {
+        first_name: string | null
+        middle_name: string | null
+        last_name: string | null
+      }
     }
   }
 }
@@ -479,22 +665,14 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      appointment_status_enum: [
-        "scheduled",
+      appointment_status_type: [
+        "active",
+        "cancelled",
+        "rescheduled",
         "completed",
-        "canceled",
-        "no-show",
       ],
-      appointment_type_enums: [
-        "General Checkup",
-        "Chronic Condition Follow-Up",
-        "Vaccination & Immunization",
-        "Mental Health Consultation",
-      ],
-      contact_type: ["phone", "email"],
-      message_context: ["general", "support", "appointment"],
-      message_type: ["general", "billing"],
-      user_role: ["patient", "admin", "provider"],
+      gender_type: ["Male", "Female", "Other"],
+      payment_status_type: ["pending", "fulfilled", "unfulfilled"],
     },
   },
 } as const
