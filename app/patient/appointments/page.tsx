@@ -65,27 +65,27 @@ export default function AppointmentPage() {
   const router = useRouter()
   const [appointments, setAppointments] = useState<Appointment[]>([])
 
-  useEffect(() => {
-    const supabase = createClient()
+  // useEffect(() => {
+  //   const supabase = createClient()
 
-    const fetchData = async () => {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser()
-      if (!user) {
-        router.replace('/login')
-        return
-      }
+  //   const fetchData = async () => {
+  //     const {
+  //       data: { user },
+  //     } = await supabase.auth.getUser()
+  //     if (!user) {
+  //       router.replace('/login')
+  //       return
+  //     }
 
-      const data = await fetchAppointmentData(supabase)
+  //     const data = await fetchAppointmentData(supabase)
 
-      if (data) {
-        setAppointments(data.appointments)
-      }
-    }
+  //     if (data) {
+  //       setAppointments(data.appointments)
+  //     }
+  //   }
 
-    fetchData()
-  }, [router])
+  //   fetchData()
+  // }, [router])
 
   const { upcoming, past } = splitAppointments(appointments)
 
