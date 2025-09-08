@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/tascapeter514/haven-health-pt/compare/v1.0.0...v1.0.1) (2025-09-08)
+
+### Bug Fixes
+
+* **supabase/seed.sql:** recovered seed.sql file ([ab90e49](https://github.com/tascapeter514/haven-health-pt/commit/ab90e49af316a268a4fce5ee7e1ea4601a632f4a))
+
 ## 1.0.0 (2025-09-07)
 
 ### Features
